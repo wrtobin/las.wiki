@@ -32,7 +32,7 @@ Raw PETSc API call:
   413157:       e8 06 63 b2 04          callq  4f39462 <PCU_Time>
 ```
 
-LasOps<petsc> API call:
+LasOps\<petsc\> API call:
 ```
   41312f:       e8 2e 63 b2 04          callq  4f39462 <PCU_Time>
   413134:       c5 fb 11 04 24          vmovsd %xmm0,(%rsp)
