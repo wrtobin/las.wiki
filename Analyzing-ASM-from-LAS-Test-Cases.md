@@ -49,7 +49,7 @@ LasOps\<petsc\> API call:
   413165:       e8 f8 62 b2 04          callq  4f39462 <PCU_Time>
 ```
 
-C function call:
+Function call:
 ```
   413121:       e8 3c 63 b2 04          callq  4f39462 <PCU_Time>
   413126:       c5 fb 11 04 24          vmovsd %xmm0,(%rsp)
