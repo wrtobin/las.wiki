@@ -128,3 +128,133 @@ C++ virtual function call
   413688:       0f 1f 84 00 00 00 00    nopl   0x0(%rax,%rax,1)
   41368f:       00
 ```
+
+# ASM From AMOS BG/Q
+
+Raw PETSc call:
+```
+bl      10633e0 <.apf::getElementNumbers(apf::NumberingOf<int>*, apf::MeshEntity*, apf::NewArray<int>&)>
+nop
+ld      r5,168(r1)
+ld      r3,328(r1)
+ld      r8,192(r1)
+mr      r4,r14
+mr      r6,r14
+li      r9,2
+mr      r7,r5
+bl      10dc8e0 <.MatSetValues>
+```
+
+LasOps\<petsc\> call:
+```
+bl      1063410 <.apf::getElementNumbers(apf::NumberingOf<int>*, apf::MeshEntity*, apf::NewArray<int>&)>
+nop
+ld      r5,168(r1)
+ld      r3,0(r21)
+ld      r8,192(r1)
+mr      r4,r17
+mr      r6,r17
+li      r9,2
+mr      r7,r5
+bl      10dc910 <.MatSetValues>
+
+```
+
+Function call:
+```
+bl      10633d0 <.apf::getElementNumbers(apf::NumberingOf<int>*, apf::MeshEntity*, apf::NewArray<int>&)>
+nop
+ld      r5,168(r1)
+ld      r3,328(r1)
+ld      r8,192(r1)
+mr      r4,r14
+mr      r6,r14
+mr      r7,r5
+bl      1002160 <.add(_p_Mat*, int, int*, int, int*, double*)>
+
+0000000001002170 <.add(_p_Mat*, int, int*, int, int*, double*)>:
+stdu    r1,-128(r1)
+mflr    r0
+std     r0,144(r1)
+extsw   r4,r4
+extsw   r6,r6
+li      r9,2
+bl      10dc8e0 <.MatSetValues>
+nop
+ld      r12,144(r1)
+addi    r1,r1,128
+mtlr    r12
+blr
+```
+
+C-style inheritance:
+```
+bl      10633f0 <.apf::getElementNumbers(apf::NumberingOf<int>*, apf::MeshEntity*, apf::NewArray<int>&)>
+nop
+ld      r9,0(r21)
+ld      r5,168(r1)
+ld      r3,328(r1)
+ld      r8,192(r1)
+mr      r4,r14
+mr      r6,r14
+ld      r0,0(r9)
+mr      r7,r5
+ld      r11,16(r9)
+mtctr   r0
+ld      r2,8(r9)
+bctrl               ; petsc_cops->add()
+
+00000000010021e0 <._add(_p_Mat*, int, int*, int, int*, double*)>:
+stdu    r1,-128(r1)
+mflr    r0
+std     r0,144(r1)
+extsw   r4,r4
+extsw   r6,r6
+li      r9,2
+bl      10dc8f0 <.MatSetValues>
+nop
+ld      r12,144(r1)
+addi    r1,r1,128
+mtlr    r12
+blr
+```
+
+C++ inheritance:
+```
+bl      1063400 <.apf::getElementNumbers(apf::NumberingOf<int>*, apf::MeshEntity*, apf::NewArray<int>&)>
+nop
+ld      r7,0(r20)
+ld      r6,168(r1)
+mr      r5,r14
+ld      r9,192(r1)
+mr      r3,r20
+mr      r4,r21
+ld      r10,0(r7)
+mr      r7,r14
+mr      r8,r6
+ld      r0,0(r10)
+ld      r11,16(r10)
+mtctr   r0
+ld      r2,8(r10)
+bctrl                  ; petsc_ops::add()
+
+
+<.petsc_ops::add(las::Mat*, int, int*, int, int*, double*)>:
+stdu    r1,-128(r1)
+mflr    r0
+std     r0,144(r1)
+extsw   r0,r7
+ld      r3,0(r4)
+extsw   r4,r5
+mr      r5,r6
+mr      r6,r0
+mr      r7,r8
+mr      r8,r9
+li      r9,2
+bl      10dc900 <.MatSetValues>
+nop
+ld      r12,144(r1)
+addi    r1,r1,128
+mtlr    r12
+blr
+```
